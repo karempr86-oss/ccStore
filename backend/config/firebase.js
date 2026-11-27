@@ -1,0 +1,14 @@
+const admin = require("firebase-admin");
+
+function getFirestore() {
+  if (admin.apps.length) return admin.firestore();
+
+  const options = {};
+  if (process.env.FIREBASE_PROJECT_ID) {
+    options.projectId = process.env.FIREBASE_PROJECT_ID;
+  }
+  admin.initializeApp(options);
+  return admin.firestore();
+}
+
+module.exports = { admin, getFirestore };
