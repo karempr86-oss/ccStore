@@ -551,6 +551,205 @@
       }
     }
 
+    html,
+    body {
+      overflow-x: hidden;
+      max-width: 100%
+    }
+
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh
+    }
+
+    .hero>div {
+      width: 100%;
+      max-width: 760px
+    }
+
+    .hero h1 {
+      overflow-wrap: anywhere
+    }
+
+    .hbtns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .hbtns .btn,
+    .hbtns .btn.b {
+      margin: 0
+    }
+
+    #menu {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, .3);
+      color: #fff;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+      cursor: pointer
+    }
+
+    @media(max-width:1024px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 18px
+      }
+
+      section {
+        padding: 70px 4%
+      }
+    }
+
+    @media(max-width:700px) {
+      nav {
+        padding: 10px 4%
+      }
+
+      .lg {
+        font-size: 1.1rem
+      }
+
+      .lg img {
+        width: 38px;
+        height: 38px
+      }
+
+      #menu {
+        display: block
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(5, 6, 11, .97);
+        border-bottom: 1px solid rgba(255, 255, 255, .1)
+      }
+
+      nav ul.open {
+        display: flex
+      }
+
+      nav ul a {
+        display: block;
+        padding: 14px 5%
+      }
+
+      section {
+        padding: 60px 4%
+      }
+
+      .hero {
+        padding-top: 90px
+      }
+
+      .hero h1 {
+        font-size: 2.3rem
+      }
+
+      .hero p {
+        font-size: 1rem
+      }
+
+      .hbtns .btn,
+      .hbtns .btn.b {
+        flex: 1 1 140px;
+        padding: 12px 10px;
+        text-align: center
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px
+      }
+
+      .card {
+        border-radius: 14px
+      }
+
+      .card .bd {
+        padding: 10px
+      }
+
+      .card h3 {
+        font-size: .92rem;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+      }
+
+      .card p {
+        font-size: .75rem;
+        min-height: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+      }
+
+      .pr {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 8px
+      }
+
+      .pr b {
+        font-size: 1rem
+      }
+
+      .pr a {
+        padding: 8px 6px;
+        font-size: .8rem;
+        text-align: center
+      }
+
+      .tabs {
+        gap: 8px
+      }
+
+      .tab {
+        padding: 8px 14px;
+        font-size: .85rem
+      }
+
+      .feat {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px
+      }
+
+      .f {
+        padding: 18px 10px
+      }
+
+      .f i {
+        font-size: 1.8rem
+      }
+
+      .nw {
+        font-size: .65rem;
+        padding: 2px 8px;
+        top: 6px;
+        right: 6px
+      }
+
+      h2.t {
+        margin-bottom: 24px
+      }
+    }
+
     @media(prefers-reduced-motion:reduce) {
       .pop {
         opacity: 1
@@ -593,14 +792,16 @@
       <li><a href="#why">لماذا نحن</a></li>
       <li><a href="#contact">تواصل</a></li>
     </ul>
+    <button id="menu" aria-label="القائمة">☰</button>
   </nav>
 
   <section class="hero" id="home">
     <div class="float" id="heroBox">
       <h1 id="hTitle">Choose <em>Better</em> Tech</h1>
       <p id="hSub">أجهزة أصلية بأفضل سعر وخدمة مميزة — كمبيوترات، كيبوردات، ماوسات وشاشات</p>
-      <a class="btn" href="#products">تصفح المنتجات</a>
-      <a class="btn b" id="hWa" href="#contact">تواصل معنا</a>
+      <div class="hbtns"><a class="btn" href="#products">تصفح المنتجات</a>
+        <a class="btn b" id="hWa" href="#contact">تواصل معنا</a>
+      </div>
     </div>
   </section>
 
@@ -649,7 +850,7 @@
         </svg>
       </a>
     </div>
-    <div id="foot">© CS Store — شريكك الدائم في عالم التكنولوجيا <a href="https://www.tiktok.com/@karemjamal00">مطور الموقع</a> </div>
+     <div id="foot">© CS Store — شريكك الدائم في عالم التكنولوجيا <a href="https://www.tiktok.com/@karemjamal00">مطور الموقع</a> </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -664,16 +865,16 @@
       messagingSenderId: "926645598259",
       appId: "1:926645598259:web:f157bdc3a132dad56f0b46"
     };
-    const CATS = { all: "الكل", pc: "كمبيوترات", keyboard: "كيبوردات", mouse: "ماوسات", monitor: "شاشات" };
+    const CATS = {all: "الكل", pc: "كمبيوترات", keyboard: "كيبوردات", mouse: "ماوسات", monitor: "شاشات"};
     let products = [], cat = "all", phone = "01129232386";
     const $ = id => document.getElementById(id);
-    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
     const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 
     /* ---------- Render ---------- */
     function tabs() {
       $("tabs").innerHTML = Object.keys(CATS).map(k => `<button class="tab ${k === cat ? "on" : ""}" data-k="${k}">${CATS[k]}</button>`).join("");
-      $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { cat = b.dataset.k; tabs(); grid() });
+      $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => {cat = b.dataset.k; tabs(); grid()});
     }
     function wa(p) {
       let n = phone.replace(/\D/g, ""); if (n.startsWith("0")) n = "2" + n;
@@ -692,11 +893,11 @@
     function grid() {
       cur = products.filter(p => cat === "all" || p.category === cat);
       shown = 0;
-      if (!cur.length) { $("grid").innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'; $("more").style.display = "none"; return }
+      if (!cur.length) {$("grid").innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'; $("more").style.display = "none"; return }
       $("grid").innerHTML = ""; more(); setTimeout(chk, 150);
     }
     function more() {
-      if (shown >= cur.length) { $("more").style.display = "none"; return }
+      if (shown >= cur.length) {$("more").style.display = "none"; return }
       const batch = cur.slice(shown, shown + PAGE);
       $("grid").insertAdjacentHTML("beforeend", batch.map(cardHtml).join(""));
       shown += batch.length;
@@ -706,7 +907,7 @@
     function chk() {
       if (busy || shown >= cur.length) return;
       if ($("more").getBoundingClientRect().top < innerHeight + 150) {
-        busy = true; setTimeout(() => { more(); busy = false; chk() }, 450);
+        busy = true; setTimeout(() => {more(); busy = false; chk()}, 450);
       }
     }
     function applySettings(s) {
@@ -716,20 +917,20 @@
       if (s.productsTitle) $("pTitle").textContent = s.productsTitle;
       if (s.contactText) $("cText").textContent = s.contactText;
       if (s.footerText) $("foot").textContent = s.footerText;
-      if (s.phone) { phone = s.phone; $("cPhone").textContent = s.phone; $("cBtn").href = wa(); $("hWa").href = wa() }
+      if (s.phone) {phone = s.phone; $("cPhone").textContent = s.phone; $("cBtn").href = wa(); $("hWa").href = wa()}
       grid();
     }
 
     /* ---------- Animations ---------- */
     let io;
     function observe() {
-      if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .12 });
+      if (!io) io = new IntersectionObserver(es => es.forEach(e => {if (e.isIntersecting) {e.target.classList.add("in"); io.unobserve(e.target)} }), {threshold: .12});
       document.querySelectorAll(".reveal:not(.in),.pop:not(.in)").forEach(el => io.observe(el));
     }
     function tilt() {
       document.querySelectorAll(".card").forEach(c => {
         if (c._t) return; c._t = 1;
-        c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)` });
+        c.addEventListener("mousemove", e => {const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`});
         c.addEventListener("mouseleave", () => c.style.transform = "");
       });
     }
@@ -740,9 +941,11 @@
       chk();
       $("heroBox").style.transform = "translateY(" + (y * .25) + "px)";
       $("heroBox").style.opacity = Math.max(0, 1 - y / 650);
-    }, { passive: true });
+    }, {passive: true});
 
     /* ---------- Init ---------- */
+    $("menu").onclick = () => document.querySelector("nav ul").classList.toggle("open");
+    document.querySelectorAll("nav ul a").forEach(a => a.onclick = () => document.querySelector("nav ul").classList.remove("open"));
     tabs(); grid(); observe(); $("cBtn").href = wa(); $("hWa").href = wa();
     try {
       firebase.initializeApp(firebaseConfig);
@@ -750,10 +953,10 @@
       db.ref("settings").on("value", s => applySettings(s.val()), e => console.warn("settings:", e.message));
       db.ref("products").on("value", s => {
         const v = s.val() || {};
-        products = Object.keys(v).map(id => ({ id, ...v[id] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        products = Object.keys(v).map(id => ({id, ...v[id]})).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         grid();
-      }, e => { console.warn("products:", e.message); $("grid").innerHTML = '<div class="empty">تعذر تحميل المنتجات — تحقق من قواعد Firebase</div>' });
-    } catch (e) { console.error(e) }
+      }, e => {console.warn("products:", e.message); $("grid").innerHTML = '<div class="empty">تعذر تحميل المنتجات — تحقق من قواعد Firebase</div>'});
+    } catch (e) {console.error(e)}
   </script>
 </body>
 
