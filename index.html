@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS Store | Choose Better Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e11d2e;
+      --blue: #1e6bff;
+      --bg: #05060b;
+      --card: rgba(15, 18, 30, .78);
+      --txt: #fff;
+      --mut: #9aa3b8
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      overflow-x: hidden
+    }
+
+    #bgv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2
+    }
+
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 6, 11, .75), rgba(5, 6, 11, .9));
+      z-index: -1
+    }
+
+    #bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      z-index: 100;
+      box-shadow: 0 0 12px var(--red)
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 5%;
+      transition: .4s
+    }
+
+    nav.sc {
+      background: rgba(5, 6, 11, .9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(30, 107, 255, .25)
+    }
+
+    .lg {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.3rem
+    }
+
+    .lg img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+      box-shadow: 0 0 14px var(--red)
+    }
+
+    .lg span b {
+      color: var(--red)
+    }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .3s
+    }
+
+    nav a:hover {
+      color: var(--red);
+      text-shadow: 0 0 10px var(--red)
+    }
+
+    section {
+      padding: 90px 5%
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 110px
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 0 30px rgba(30, 107, 255, .6)
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--red);
+      text-shadow: 0 0 30px var(--red)
+    }
+
+    .hero p {
+      color: #d5dbea;
+      font-size: clamp(1rem, 2.4vw, 1.4rem);
+      margin: 18px auto 30px;
+      max-width: 640px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--red), #a30f1c);
+      box-shadow: 0 0 22px rgba(225, 29, 46, .6);
+      transition: .3s;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 36px var(--red)
+    }
+
+    .btn.b {
+      background: linear-gradient(135deg, var(--blue), #0b3fb0);
+      box-shadow: 0 0 22px rgba(30, 107, 255, .6);
+      margin-inline-start: 10px
+    }
+
+    .hero .float {
+      animation: fl 4s ease-in-out infinite
+    }
+
+    @keyframes fl {
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    h2.t {
+      text-align: center;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 900;
+      margin-bottom: 34px
+    }
+
+    h2.t::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      margin: 10px auto 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--red), var(--blue))
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 34px
+    }
+
+    .tab {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .05);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s
+    }
+
+    .tab.on,
+    .tab:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 0 18px var(--blue)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      transition: transform .25s, box-shadow .3s, border-color .3s;
+      transform-style: preserve-3d
+    }
+
+    .card:hover {
+      border-color: var(--red);
+      box-shadow: 0 0 28px rgba(225, 29, 46, .45)
+    }
+
+    .card .im {
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: #0b0e18
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s
+    }
+
+    .card:hover img {
+      transform: scale(1.1)
+    }
+
+    .card .bd {
+      padding: 16px
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px
+    }
+
+    .card p {
+      color: var(--mut);
+      font-size: .9rem;
+      min-height: 40px
+    }
+
+    .pr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px
+    }
+
+    .pr b {
+      color: #ff4b5c;
+      font-size: 1.25rem
+    }
+
+    .pr a {
+      padding: 8px 16px;
+      font-size: .85rem
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--mut);
+      grid-column: 1/-1;
+      padding: 30px
+    }
+
+    .feat {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px
+    }
+
+    .f {
+      background: var(--card);
+      padding: 28px 20px;
+      border-radius: 18px;
+      text-align: center;
+      border: 1px solid rgba(30, 107, 255, .3);
+      transition: .3s
+    }
+
+    .f:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 26px rgba(30, 107, 255, .5)
+    }
+
+    .f i {
+      font-style: normal;
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    .f p {
+      color: var(--mut);
+      margin-top: 6px
+    }
+
+    .ct {
+      text-align: center
+    }
+
+    .ct p {
+      color: #d5dbea;
+      margin-bottom: 22px;
+      font-size: 1.1rem
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px;
+      color: var(--mut);
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(5, 6, 11, .85)
+    }
+
+    .soc {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px
+    }
+
+    .soc a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .2);
+      transition: .3s
+    }
+
+    .soc a:hover {
+      transform: translateY(-5px) scale(1.1);
+      border-color: var(--red);
+      box-shadow: -3px -3px 0 #25f4ee, 3px 3px 0 #fe2c55, 0 0 22px rgba(225, 29, 46, .6)
+    }
+
+    .pop {
+      opacity: 0
+    }
+
+    .pop.in {
+      opacity: 1;
+      animation: popIn .8s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) backwards
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(70px) scale(.85) rotateX(18deg)
+      }
+    }
+
+    .card .im {
+      position: relative
+    }
+
+    .card .im::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+      transform: translateX(120%);
+      transition: transform .8s;
+      pointer-events: none
+    }
+
+    .card:hover .im::after {
+      transform: translateX(-120%)
+    }
+
+    .card h3 {
+      transition: color .3s
+    }
+
+    .card:hover h3 {
+      color: #ff4b5c
+    }
+
+    .nw {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: var(--red);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 900;
+      animation: pulse 1.6s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 46, .7)
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(225, 29, 46, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(225, 29, 46, 0)
+      }
+    }
+
+    .pr b {
+      animation: glow 2.4s ease-in-out infinite
+    }
+
+    @keyframes glow {
+      50% {
+        text-shadow: 0 0 14px var(--red)
+      }
+    }
+
+    .more {
+      display: none;
+      text-align: center;
+      padding: 30px
+    }
+
+    .more span {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: bn 1s infinite
+    }
+
+    .more span:nth-child(2) {
+      animation-delay: .15s;
+      background: var(--blue)
+    }
+
+    .more span:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bn {
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .hero h1 em {
+      background: linear-gradient(90deg, var(--red), #ff8a95, var(--red));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      animation: sh 3s linear infinite
+    }
+
+    @keyframes sh {
+      to {
+        background-position: 200% center
+      }
+    }
+
+    .feat .f:nth-child(2) {
+      transition-delay: .1s
+    }
+
+    .feat .f:nth-child(3) {
+      transition-delay: .2s
+    }
+
+    .feat .f:nth-child(4) {
+      transition-delay: .3s
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity .8s, transform .8s
+    }
+
+    .reveal.l {
+      transform: translateX(60px)
+    }
+
+    .reveal.r {
+      transform: translateX(-60px)
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:700px) {
+      nav ul {
+        display: none
+      }
+
+      .btn.b {
+        margin: 10px 0 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .pop {
+        opacity: 1
+      }
+
+      .pop.in {
+        animation: none
+      }
+
+      .hero h1 em,
+      .nw,
+      .pr b,
+      .more span {
+        animation: none
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      .hero .float {
+        animation: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <video id="bgv" src="bg.mp4" autoplay muted loop playsinline></video>
+  <div class="ov"></div>
+  <div id="bar"></div>
+
+  <nav id="nav">
+    <div class="lg"><img src="logo.jpg" alt=""><span>CS <b>STORE</b></span></div>
+    <ul>
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#why">لماذا نحن</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="float" id="heroBox">
+      <h1 id="hTitle">Choose <em>Better</em> Tech</h1>
+      <p id="hSub">أجهزة أصلية بأفضل سعر وخدمة مميزة — كمبيوترات، كيبوردات، ماوسات وشاشات</p>
+      <a class="btn" href="#products">تصفح المنتجات</a>
+      <a class="btn b" id="hWa" href="#contact">تواصل معنا</a>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2 class="t reveal" id="pTitle">منتجاتنا</h2>
+    <div class="tabs reveal" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more" id="more"><span></span><span></span><span></span></div>
+  </section>
+
+  <section id="why">
+    <h2 class="t reveal">لماذا CS Store؟</h2>
+    <div class="feat">
+      <div class="f reveal r"><i>✅</i>
+        <h3>أجهزة أصلية</h3>
+        <p>جودة عالية ومصداقية</p>
+      </div>
+      <div class="f reveal"><i>💰</i>
+        <h3>أفضل الأسعار</h3>
+        <p>أسعار تنافسية دائماً</p>
+      </div>
+      <div class="f reveal"><i>🛡️</i>
+        <h3>ضمان ودعم</h3>
+        <p>دعم ما بعد البيع</p>
+      </div>
+      <div class="f reveal l"><i>🚚</i>
+        <h3>شحن سريع</h3>
+        <p>لجميع أنحاء الجمهورية</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="ct">
+    <h2 class="t reveal">تواصل معنا</h2>
+    <p class="reveal" id="cText">اتصل الآن أو واتساب لطلب منتجك</p>
+    <p class="reveal" dir="ltr" id="cPhone" style="font-weight:900;font-size:1.6rem;color:#ff4b5c">01129232386</p>
+    <a class="btn reveal" id="cBtn" href="#">واتساب</a>
+  </section>
+
+  <footer>
+    <div class="soc">
+      <a href="https://www.tiktok.com/@cs.store_14" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path
+            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </svg>
+      </a>
+    </div>
+    <div id="foot">© CS Store — شريكك الدائم في عالم التكنولوجيا <a href="https://www.tiktok.com/@karemjamal00">مطور الموقع</a> </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDy6eUDmAAdSN9aYq6kbcBPVvIRqhPmz50",
+      authDomain: "hack1-cb0f2.firebaseapp.com",
+      databaseURL: "https://hack1-cb0f2-default-rtdb.firebaseio.com",
+      projectId: "hack1-cb0f2",
+      storageBucket: "hack1-cb0f2.firebasestorage.app",
+      messagingSenderId: "926645598259",
+      appId: "1:926645598259:web:f157bdc3a132dad56f0b46"
+    };
+    const CATS = { all: "الكل", pc: "كمبيوترات", keyboard: "كيبوردات", mouse: "ماوسات", monitor: "شاشات" };
+    let products = [], cat = "all", phone = "01129232386";
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+    /* ---------- Render ---------- */
+    function tabs() {
+      $("tabs").innerHTML = Object.keys(CATS).map(k => `<button class="tab ${k === cat ? "on" : ""}" data-k="${k}">${CATS[k]}</button>`).join("");
+      $("tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { cat = b.dataset.k; tabs(); grid() });
+    }
+    function wa(p) {
+      let n = phone.replace(/\D/g, ""); if (n.startsWith("0")) n = "2" + n;
+      if (!n) return "#contact";
+      return "https://wa.me/" + n + "?text=" + encodeURIComponent(p ? ("أريد طلب: " + p) : "مرحباً CS Store");
+    }
+    let shown = 0, cur = [], busy = false; const PAGE = 8;
+    function cardHtml(p, i) {
+      const nw = p.createdAt && Date.now() - p.createdAt < 6048e5;
+      return `<div class="card pop" style="--d:${(i % 4) * .1}s">
+    <div class="im">${nw ? '<span class="nw">جديد</span>' : ''}<img loading="lazy" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}" onerror="this.style.opacity=.2"></div>
+    <div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+    <div class="pr"><b>${esc(p.price)} ج.م</b><a class="btn" target="_blank" rel="noopener" href="${esc(wa(p.name))}">اطلب الآن</a></div></div>
+  </div>`;
+    }
+    function grid() {
+      cur = products.filter(p => cat === "all" || p.category === cat);
+      shown = 0;
+      if (!cur.length) { $("grid").innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حالياً</div>'; $("more").style.display = "none"; return }
+      $("grid").innerHTML = ""; more(); setTimeout(chk, 150);
+    }
+    function more() {
+      if (shown >= cur.length) { $("more").style.display = "none"; return }
+      const batch = cur.slice(shown, shown + PAGE);
+      $("grid").insertAdjacentHTML("beforeend", batch.map(cardHtml).join(""));
+      shown += batch.length;
+      $("more").style.display = shown < cur.length ? "block" : "none";
+      observe(); tilt();
+    }
+    function chk() {
+      if (busy || shown >= cur.length) return;
+      if ($("more").getBoundingClientRect().top < innerHeight + 150) {
+        busy = true; setTimeout(() => { more(); busy = false; chk() }, 450);
+      }
+    }
+    function applySettings(s) {
+      if (!s) return;
+      if (s.heroTitle) $("hTitle").textContent = s.heroTitle;
+      if (s.heroSubtitle) $("hSub").textContent = s.heroSubtitle;
+      if (s.productsTitle) $("pTitle").textContent = s.productsTitle;
+      if (s.contactText) $("cText").textContent = s.contactText;
+      if (s.footerText) $("foot").textContent = s.footerText;
+      if (s.phone) { phone = s.phone; $("cPhone").textContent = s.phone; $("cBtn").href = wa(); $("hWa").href = wa() }
+      grid();
+    }
+
+    /* ---------- Animations ---------- */
+    let io;
+    function observe() {
+      if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) } }), { threshold: .12 });
+      document.querySelectorAll(".reveal:not(.in),.pop:not(.in)").forEach(el => io.observe(el));
+    }
+    function tilt() {
+      document.querySelectorAll(".card").forEach(c => {
+        if (c._t) return; c._t = 1;
+        c.addEventListener("mousemove", e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)` });
+        c.addEventListener("mouseleave", () => c.style.transform = "");
+      });
+    }
+    addEventListener("scroll", () => {
+      const h = document.documentElement, y = h.scrollTop, m = h.scrollHeight - h.clientHeight;
+      $("bar").style.width = (m > 0 ? y / m * 100 : 0) + "%";
+      $("nav").classList.toggle("sc", y > 40);
+      chk();
+      $("heroBox").style.transform = "translateY(" + (y * .25) + "px)";
+      $("heroBox").style.opacity = Math.max(0, 1 - y / 650);
+    }, { passive: true });
+
+    /* ---------- Init ---------- */
+    tabs(); grid(); observe(); $("cBtn").href = wa(); $("hWa").href = wa();
+    try {
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+      db.ref("settings").on("value", s => applySettings(s.val()), e => console.warn("settings:", e.message));
+      db.ref("products").on("value", s => {
+        const v = s.val() || {};
+        products = Object.keys(v).map(id => ({ id, ...v[id] })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        grid();
+      }, e => { console.warn("products:", e.message); $("grid").innerHTML = '<div class="empty">تعذر تحميل المنتجات — تحقق من قواعد Firebase</div>' });
+    } catch (e) { console.error(e) }
+  </script>
+</body>
+
+</html>
