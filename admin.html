@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CS Store | لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e11d2e;
+      --blue: #1e6bff;
+      --bg: #05060b;
+      --card: #0f1220;
+      --mut: #9aa3b8
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 20% 0%, #10183a, var(--bg) 60%);
+      color: #fff;
+      min-height: 100vh
+    }
+
+    .hide {
+      display: none !important
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px
+    }
+
+    .login {
+      max-width: 380px;
+      margin: 12vh auto
+    }
+
+    h1,
+    h2 {
+      font-weight: 900
+    }
+
+    h1 span {
+      color: var(--red)
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      font-size: 1.25rem
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: var(--mut);
+      font-size: .9rem
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: #080a14;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 0;
+      border-color: var(--blue);
+      box-shadow: 0 0 10px rgba(30, 107, 255, .5)
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical
+    }
+
+    .btn {
+      padding: 11px 24px;
+      border: 0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--red), #a30f1c);
+      margin-top: 16px;
+      transition: .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px var(--red)
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: wait
+    }
+
+    .btn.b {
+      background: linear-gradient(135deg, var(--blue), #0b3fb0)
+    }
+
+    .btn.g {
+      background: #2a2f45
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .tab.on {
+      background: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    @media(max-width:600px) {
+      .row {
+        grid-template-columns: 1fr
+      }
+    }
+
+    #pv {
+      width: 130px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, .2)
+    }
+
+    .item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: #080a14;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover
+    }
+
+    .item .in {
+      flex: 1;
+      min-width: 0
+    }
+
+    .item .in b {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .item .in small {
+      color: var(--mut)
+    }
+
+    .item button {
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff
+    }
+
+    .ed {
+      background: var(--blue)
+    }
+
+    .del {
+      background: var(--red)
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 26px;
+      border-radius: 30px;
+      background: #1a1f35;
+      border: 1px solid var(--blue);
+      z-index: 99;
+      opacity: 0;
+      transition: .3s;
+      pointer-events: none
+    }
+
+    #toast.show {
+      opacity: 1
+    }
+
+    #toast.err {
+      border-color: var(--red)
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login box" id="loginBox">
+    <h1 style="text-align:center">CS <span>ADMIN</span></h1>
+    <label>البريد الإلكتروني</label><input id="em" type="email" autocomplete="username">
+    <label>كلمة المرور</label><input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" style="width:100%" id="loginBtn">دخول</button>
+  </div>
+
+  <div class="wrap hide" id="panel">
+    <div class="top">
+      <h1>CS <span>ADMIN</span> <small id="who" dir="ltr" style="font-size:.8rem;color:#9aa3b8;font-weight:400"></small>
+      </h1>
+      <div><a href="index.html" target="_blank"><button class="btn b" style="margin:0">عرض الموقع</button></a>
+        <button class="btn g" style="margin:0" id="logout">خروج</button>
+      </div>
+    </div>
+    <div class="tabs"><button class="tab on" data-t="tp">المنتجات</button><button class="tab" data-t="ts">الصفحة
+        الرئيسية</button></div>
+
+    <div id="tp">
+      <div class="box">
+        <h2 id="fTitle">إضافة منتج</h2>
+        <div class="row">
+          <div><label>القسم</label>
+            <select id="pCat">
+              <option value="pc">كمبيوتر</option>
+              <option value="keyboard">كيبورد</option>
+              <option value="mouse">ماوس</option>
+              <option value="monitor">شاشة</option>
+            </select>
+          </div>
+          <div><label>السعر (ج.م)</label><input id="pPrice" type="number" min="0"></div>
+        </div>
+        <label>اسم المنتج</label><input id="pName">
+        <label>الوصف</label><textarea id="pDesc"></textarea>
+        <label>صورة المنتج</label><input id="pImg" type="file" accept="image/*">
+        <img id="pv" class="hide" alt="">
+        <div><button class="btn" id="saveP">نشر المنتج</button> <button class="btn g hide" id="cancelP">إلغاء
+            التعديل</button></div>
+      </div>
+      <div class="box">
+        <h2>المنتجات المنشورة</h2>
+        <div id="list"></div>
+      </div>
+    </div>
+
+    <div id="ts" class="hide">
+      <div class="box">
+        <h2>التحكم في الصفحة الرئيسية</h2>
+        <label>العنوان الرئيسي</label><input id="sTitle">
+        <label>النص تحت العنوان</label><textarea id="sSub"></textarea>
+        <label>عنوان قسم المنتجات</label><input id="sProd">
+        <label>رقم الواتساب (مثال 01129232386)</label><input id="sPhone" dir="ltr">
+        <label>نص قسم التواصل</label><input id="sContact">
+        <label>نص الفوتر</label><input id="sFoot">
+        <button class="btn" id="saveS">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDy6eUDmAAdSN9aYq6kbcBPVvIRqhPmz50",
+      authDomain: "hack1-cb0f2.firebaseapp.com",
+      databaseURL: "https://hack1-cb0f2-default-rtdb.firebaseio.com",
+      projectId: "hack1-cb0f2",
+      storageBucket: "hack1-cb0f2.firebasestorage.app",
+      messagingSenderId: "926645598259",
+      appId: "1:926645598259:web:f157bdc3a132dad56f0b46"
+    };
+    const IMGBB_KEY = "e9fce66227316894532f88d1d51cae40";
+    const CATN = { pc: "كمبيوتر", keyboard: "كيبورد", mouse: "ماوس", monitor: "شاشة" };
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+    let editId = null, data = {}, listening = false;
+
+    function toast(m, err) { const t = $("toast"); t.textContent = m; t.className = "show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "", 3200) }
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth(), db = firebase.database();
+
+    /* ---------- Auth ---------- */
+    $("loginBtn").onclick = async () => {
+      const b = $("loginBtn"); b.disabled = true;
+      try { await auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value) }
+      catch (e) { toast("بيانات الدخول غير صحيحة أو الحساب غير مفعّل", 1) }
+      b.disabled = false;
+    };
+    $("pw").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click() });
+    $("logout").onclick = () => auth.signOut();
+    auth.onAuthStateChanged(u => {
+      $("loginBox").classList.toggle("hide", !!u);
+      $("panel").classList.toggle("hide", !u);
+      if (u) $("who").textContent = u.email;
+      if (u && !listening) { listening = true; start() }
+    });
+
+    /* ---------- Tabs ---------- */
+    document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+      $("tp").classList.toggle("hide", b.dataset.t !== "tp");
+      $("ts").classList.toggle("hide", b.dataset.t !== "ts");
+    });
+
+    /* ---------- imgbb ---------- */
+    async function upload(file) {
+      const fd = new FormData(); fd.append("image", file);
+      const r = await fetch("https://api.imgbb.com/1/upload?key=" + IMGBB_KEY, { method: "POST", body: fd });
+      const j = await r.json();
+      if (!j.success) throw new Error((j.error && j.error.message) || "فشل رفع الصورة");
+      return j.data.url;
+    }
+    $("pImg").onchange = () => {
+      const f = $("pImg").files[0];
+      if (f) { $("pv").src = URL.createObjectURL(f); $("pv").classList.remove("hide") }
+    };
+
+    /* ---------- Products ---------- */
+    function resetForm() {
+      editId = null; $("pName").value = ""; $("pDesc").value = ""; $("pPrice").value = ""; $("pImg").value = "";
+      $("pv").classList.add("hide"); $("pv").removeAttribute("src");
+      $("fTitle").textContent = "إضافة منتج"; $("saveP").textContent = "نشر المنتج"; $("cancelP").classList.add("hide");
+    }
+    $("cancelP").onclick = resetForm;
+    $("saveP").onclick = async () => {
+      const name = $("pName").value.trim(), price = $("pPrice").value.trim(), file = $("pImg").files[0];
+      if (!name || !price) return toast("اكتب الاسم والسعر", 1);
+      if (!editId && !file) return toast("اختر صورة للمنتج", 1);
+      const b = $("saveP"); b.disabled = true; b.textContent = "جاري الحفظ...";
+      try {
+        const obj = { name, price, desc: $("pDesc").value.trim(), category: $("pCat").value };
+        if (file) obj.image = await upload(file);
+        if (editId) { await db.ref("products/" + editId).update(obj); toast("تم تعديل المنتج") }
+        else { obj.createdAt = firebase.database.ServerValue.TIMESTAMP; await db.ref("products").push(obj); toast("تم نشر المنتج") }
+        resetForm();
+      } catch (e) { toast(e.message || "حدث خطأ", 1) }
+      b.disabled = false; b.textContent = editId ? "حفظ التعديل" : "نشر المنتج";
+    };
+    function render() {
+      const ids = Object.keys(data).sort((a, b) => (data[b].createdAt || 0) - (data[a].createdAt || 0));
+      $("list").innerHTML = ids.length ? ids.map(id => {
+        const p = data[id]; return `
+    <div class="item"><img src="${esc(safeUrl(p.image))}" alt="">
+      <div class="in"><b>${esc(p.name)}</b><small>${esc(CATN[p.category] || "")} — ${esc(p.price)} ج.م</small></div>
+      <button class="ed" data-e="${esc(id)}">تعديل</button><button class="del" data-d="${esc(id)}">حذف</button></div>`
+      }).join("") : '<p style="color:#9aa3b8">لا توجد منتجات بعد</p>';
+      $("list").querySelectorAll("[data-e]").forEach(b => b.onclick = () => {
+        const id = b.dataset.e, p = data[id]; editId = id;
+        $("pName").value = p.name || ""; $("pDesc").value = p.desc || ""; $("pPrice").value = p.price || ""; $("pCat").value = p.category || "pc"; $("pImg").value = "";
+        if (safeUrl(p.image)) { $("pv").src = p.image; $("pv").classList.remove("hide") }
+        $("fTitle").textContent = "تعديل منتج (اترك الصورة فارغة للإبقاء عليها)"; $("saveP").textContent = "حفظ التعديل"; $("cancelP").classList.remove("hide");
+        scrollTo({ top: 0, behavior: "smooth" });
+      });
+      $("list").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
+        if (!confirm("حذف هذا المنتج نهائياً؟")) return;
+        try { await db.ref("products/" + b.dataset.d).remove(); toast("تم الحذف") } catch (e) { toast("تعذر الحذف", 1) }
+      });
+    }
+
+    /* ---------- Settings ---------- */
+    const SF = { heroTitle: "sTitle", heroSubtitle: "sSub", productsTitle: "sProd", phone: "sPhone", contactText: "sContact", footerText: "sFoot" };
+    $("saveS").onclick = async () => {
+      const o = {}; Object.keys(SF).forEach(k => o[k] = $(SF[k]).value.trim());
+      try { await db.ref("settings").update(o); toast("تم حفظ الإعدادات") } catch (e) { toast("تعذر الحفظ — راجع قواعد Firebase", 1) }
+    };
+
+    function start() {
+      db.ref("products").on("value", s => { data = s.val() || {}; render() }, e => toast("تعذر قراءة المنتجات: " + e.message, 1));
+      db.ref("settings").once("value").then(s => { const v = s.val() || {}; Object.keys(SF).forEach(k => { if (v[k] != null) $(SF[k]).value = v[k] }); if (!v.phone) $("sPhone").value = "01129232386" });
+    }
+  </script>
+</body>
+
+</html>
