@@ -851,6 +851,23 @@
     #installBtn[hidden]{display:none}
     body.can-install footer{padding-bottom:88px}
     #offlineNote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:max-content;max-width:90%;padding:8px 16px;border-radius:14px;background:#05060b;border:1px solid var(--red);color:#fff;font-size:.85rem;text-align:center}
+
+    /* مقاس ثابت لكل الكروت */
+    #grid .card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4;height:2.8em;overflow-wrap:anywhere}
+    #grid .card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6;height:3.2em;min-height:0;overflow-wrap:anywhere}
+    .act{display:flex;align-items:center;gap:6px}
+    #grid .pr b{white-space:nowrap}
+    .more-btn{flex:none;border:0;border-radius:50px;padding:7px 12px;background:#4b5063;color:#fff;font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
+    .more-btn[hidden]{display:none}
+    @media(max-width:700px){.act .btn{flex:1;white-space:nowrap}.act{gap:4px}.act .btn{padding:8px 2px}.more-btn{padding:7px 7px;font-size:.7rem}}
+    #det{margin:auto;width:min(440px,92vw);max-height:88vh;padding:0;border:0;border-radius:18px;background:#0f121e;color:#fff;overflow-y:auto}
+    #det::backdrop{background:rgba(0,0,0,.8)}
+    #det .card{backdrop-filter:none;transform:none}
+    #det .card .im{aspect-ratio:auto}
+    #det .card img{height:auto;max-height:60vh;object-fit:contain;transform:none}
+    #det .card h3,#det .card p{display:block;-webkit-line-clamp:unset;overflow:visible}
+    #det .card p{font-size:.95rem;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+    .det-x{position:sticky;top:10px;float:left;margin:10px 0 -46px 10px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#4b5063;color:#fff;font-size:1rem;cursor:pointer}
   </style>
 </head>
 
@@ -858,6 +875,10 @@
   <video id="bgv" src="bg.mp4" autoplay muted loop playsinline></video>
   <div class="ov"></div>
   <div id="bar"></div>
+  <dialog id="det" aria-label="تفاصيل المنتج">
+    <button type="button" class="det-x" aria-label="إغلاق">✕</button>
+    <div id="detBody"></div>
+  </dialog>
 
   <nav id="nav">
     <div class="lg"><img src="logo.jpg" alt=""><span>CS <b>STORE</b></span></div>
@@ -986,7 +1007,7 @@
       return `<div class="card pop" style="--d:${(i % 4) * .1}s">
     <div class="im">${nw ? '<span class="nw">جديد</span>' : ''}<img loading="lazy" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}" onerror="this.style.opacity=.2"></div>
     <div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-    <div class="pr"><b>${esc(p.price)} ج.م</b><a class="btn" target="_blank" rel="noopener" href="${esc(wa(p.name))}">اطلب الآن</a></div></div>
+    <div class="pr"><b>${esc(p.price)} ج.م</b><div class="act"><button type="button" class="more-btn" hidden>التفاصيل</button><a class="btn" target="_blank" rel="noopener" href="${esc(wa(p.name))}">اطلب الآن</a></div></div></div>
   </div>`;
     }
     function grid() {
@@ -1001,8 +1022,32 @@
       $("grid").insertAdjacentHTML("beforeend", batch.map(cardHtml).join(""));
       shown += batch.length;
       $("more").style.display = shown < cur.length ? "block" : "none";
-      observe(); tilt();
+      observe(); tilt(); fit();
     }
+    // زرار التفاصيل يظهر بس لو الوصف أو الاسم مقصوص
+    function fit() {
+      document.querySelectorAll("#grid .card").forEach(c => {
+        c.querySelector(".more-btn").hidden = ![...c.querySelectorAll("h3,p")].some(el => el.scrollHeight > el.clientHeight + 1);
+      });
+    }
+    addEventListener("resize", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    $("grid").addEventListener("click", e => {
+      const b = e.target.closest(".more-btn");
+      if (!b) return;
+      const c = b.closest(".card").cloneNode(true), d = $("det");
+      c.className = "card in";
+      c.removeAttribute("style");
+      c.querySelector(".more-btn").remove();
+      $("detBody").replaceChildren(c);
+      d.showModal();
+      d.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    });
+    $("det").addEventListener("click", e => {
+      if (e.target === $("det") || e.target.closest(".det-x")) $("det").close();
+    });
+    $("det").addEventListener("close", () => document.body.style.overflow = "");
     function chk() {
       if (busy || shown >= cur.length) return;
       if ($("more").getBoundingClientRect().top < innerHeight + 150) {
