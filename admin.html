@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>CS Store | لوحة التحكم</title>
-  <meta name="theme-color" content="#05060b">
+  <meta name="theme-color" content="#030305">
   <link rel="icon" href="logo.jpg">
   <link rel="manifest" href="/admin-manifest.json">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -20,7 +20,7 @@
     :root {
       --red: #e11d2e;
       --blue: #1e6bff;
-      --bg: #05060b;
+      --bg: #030305;
       --card: #0f1220;
       --mut: #9aa3b8
     }
@@ -271,7 +271,7 @@
     #installBtn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;margin:0}
     #installBtn[hidden]{display:none}
     body.can-install{padding-bottom:88px}
-    #offlineNote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:max-content;max-width:90%;padding:8px 16px;border-radius:14px;background:#05060b;border:1px solid var(--red);font-size:.85rem;text-align:center}
+    #offlineNote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:max-content;max-width:90%;padding:8px 16px;border-radius:14px;background:#030305;border:1px solid var(--red);font-size:.85rem;text-align:center}
   </style>
 </head>
 
@@ -304,10 +304,15 @@
               <option value="pc">كمبيوتر</option>
               <option value="keyboard">كيبورد</option>
               <option value="mouse">ماوس</option>
+              <option value="laptop">لابتوب</option>
               <option value="monitor">شاشة</option>
+              <option value="headset">سماعة</option>
+              <option value="ram">رامة</option>
+              <option value="hdd">هارد</option>
             </select>
           </div>
           <div><label>السعر (ج.م)</label><input id="pPrice" type="number" min="0"></div>
+          <div><label>السعر قبل الخصم (اختياري)</label><input id="pOld" type="number" min="0"></div>
         </div>
         <label>اسم المنتج</label><input id="pName">
         <label>الوصف</label><textarea id="pDesc"></textarea>
@@ -331,6 +336,9 @@
         <label>رقم الواتساب (مثال 01129232386)</label><input id="sPhone" dir="ltr">
         <label>نص قسم التواصل</label><input id="sContact">
         <label>نص الفوتر</label><input id="sFoot">
+        <label>الضمان والاسترجاع</label><textarea id="sWar"></textarea>
+        <label>الشحن والتوصيل</label><textarea id="sShip"></textarea>
+        <label>أسئلة شائعة (كل سطر: السؤال | الإجابة)</label><textarea id="sFaq"></textarea>
         <button class="btn" id="saveS">حفظ الإعدادات</button>
       </div>
     </div>
@@ -351,7 +359,7 @@
       appId: "1:926645598259:web:f157bdc3a132dad56f0b46"
     };
     const IMGBB_KEY = "e9fce66227316894532f88d1d51cae40";
-    const CATN = { pc: "كمبيوتر", keyboard: "كيبورد", mouse: "ماوس", monitor: "شاشة" };
+    const CATN = { pc: "كمبيوتر", keyboard: "كيبورد", mouse: "ماوس", monitor: "شاشة", laptop: "لابتوب", headset: "سماعة", ram: "رامة", hdd: "هارد" };
     const $ = id => document.getElementById(id);
     const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
@@ -400,7 +408,7 @@
 
     /* ---------- Products ---------- */
     function resetForm() {
-      editId = null; $("pName").value = ""; $("pDesc").value = ""; $("pPrice").value = ""; $("pImg").value = "";
+      editId = null; $("pName").value = ""; $("pDesc").value = ""; $("pPrice").value = ""; $("pOld").value = ""; $("pImg").value = "";
       $("pv").classList.add("hide"); $("pv").removeAttribute("src");
       $("fTitle").textContent = "إضافة منتج"; $("saveP").textContent = "نشر المنتج"; $("cancelP").classList.add("hide");
     }
@@ -412,6 +420,7 @@
       const b = $("saveP"); b.disabled = true; b.textContent = "جاري الحفظ...";
       try {
         const obj = { name, price, desc: $("pDesc").value.trim(), category: $("pCat").value };
+        const old = $("pOld").value.trim(); if (old || editId) obj.oldPrice = old || null;
         if (file) obj.image = await upload(file);
         if (editId) { await db.ref("products/" + editId).update(obj); toast("تم تعديل المنتج") }
         else { obj.createdAt = firebase.database.ServerValue.TIMESTAMP; await db.ref("products").push(obj); toast("تم نشر المنتج") }
@@ -429,7 +438,7 @@
       }).join("") : '<p style="color:#9aa3b8">لا توجد منتجات بعد</p>';
       $("list").querySelectorAll("[data-e]").forEach(b => b.onclick = () => {
         const id = b.dataset.e, p = data[id]; editId = id;
-        $("pName").value = p.name || ""; $("pDesc").value = p.desc || ""; $("pPrice").value = p.price || ""; $("pCat").value = p.category || "pc"; $("pImg").value = "";
+        $("pName").value = p.name || ""; $("pDesc").value = p.desc || ""; $("pPrice").value = p.price || ""; $("pOld").value = p.oldPrice || ""; $("pCat").value = p.category || "pc"; $("pImg").value = "";
         if (safeUrl(p.image)) { $("pv").src = p.image; $("pv").classList.remove("hide") }
         $("fTitle").textContent = "تعديل منتج (اترك الصورة فارغة للإبقاء عليها)"; $("saveP").textContent = "حفظ التعديل"; $("cancelP").classList.remove("hide");
         scrollTo({ top: 0, behavior: "smooth" });
@@ -441,7 +450,7 @@
     }
 
     /* ---------- Settings ---------- */
-    const SF = { heroTitle: "sTitle", heroSubtitle: "sSub", productsTitle: "sProd", phone: "sPhone", contactText: "sContact", footerText: "sFoot" };
+    const SF = { heroTitle: "sTitle", heroSubtitle: "sSub", productsTitle: "sProd", phone: "sPhone", contactText: "sContact", footerText: "sFoot", warrantyText: "sWar", shippingText: "sShip", faqText: "sFaq" };
     $("saveS").onclick = async () => {
       const o = {}; Object.keys(SF).forEach(k => o[k] = $(SF[k]).value.trim());
       try { await db.ref("settings").update(o); toast("تم حفظ الإعدادات") } catch (e) { toast("تعذر الحفظ — راجع قواعد Firebase", 1) }
