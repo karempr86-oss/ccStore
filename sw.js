@@ -1,8 +1,8 @@
 // غيّر الرقم ده مع كل تحديث للأيقونات أو الملفات الثابتة
-const VERSION = 'v2';
+const VERSION = 'v16';
 const CACHE = 'cs-store-' + VERSION;
 
-const LOCAL = ['/', '/offline.html', '/manifest.json', '/admin.html', '/admin-manifest.json', '/pwa.js', '/logo.jpg',
+const LOCAL = ['/', '/offline.html', '/manifest.json', '/admin.html', '/admin-manifest.json', '/pwa.js', '/liquid.js', '/cards.js', '/shop.js', '/showcase.js', '/showcase/laptop.webp', '/showcase/pc.webp', '/showcase/mouse.webp', '/pc.js', '/redesign.css', '/models/pc.glb', '/vendor/GLTFLoader.js', '/vendor/BufferGeometryUtils.js', '/vendor/RoomEnvironment.js', '/vendor/three.module.min.js', '/logo.jpg', '/logo-sm.jpg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png'];
 // ملفات خارجية ثابتة فقط (مش بيانات)
 const CDN = ['https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js',
