@@ -1,0 +1,35 @@
+/* CS Store — نظام التصميم */
+:root{
+  --bg:#030305; --surface:#090711; --line:#26203a;
+  --purple:#8B35FF; --purple-hi:#A855F7; --red:#FF233D;
+  --txt:#FFFFFF; --mut:#A7A2B5;
+
+  --font:'Cairo',system-ui,sans-serif;
+  --fs-s:.85rem; --fs-m:1rem; --fs-l:1.25rem;
+  --fs-h2:clamp(1.75rem,4vw,2.75rem);
+  --fs-h1:clamp(2.6rem,8vw,6rem);
+
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:72px; --s6:120px;
+  --r-btn:8px; --r-card:20px; --r-pill:99px;
+
+  --glow:0 0 32px rgb(139 53 255/.35);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --fast:.18s; --mid:.45s; --slow:.9s;
+
+  --z-bg:-1; --z-nav:50; --z-progress:100;
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--s3);border:1px solid transparent;border-radius:var(--r-btn);font:700 var(--fs-m) var(--font);color:var(--txt);background:var(--purple);cursor:pointer;text-decoration:none;transition:box-shadow var(--fast),transform var(--fast) var(--ease)}
+.btn:hover{box-shadow:var(--glow);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn--ghost{background:transparent;border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--purple-hi)}
+:focus-visible{outline:2px solid var(--purple-hi);outline-offset:3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:border-color var(--mid),box-shadow var(--mid)}
+.card:hover{border-color:var(--purple);box-shadow:var(--glow)}
+.card__img{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 60%,#1b1033,var(--surface) 70%)}
+.card__body{padding:var(--s2);display:grid;gap:var(--s1)}
+.card__row{display:flex;flex-wrap:wrap;gap:var(--s1);justify-content:space-between;align-items:center}
+.price{font-weight:900;font-size:var(--fs-l)}
+.badge{position:absolute;top:var(--s2);right:var(--s2);padding:2px 12px;border-radius:var(--r-pill);background:var(--txt);color:var(--bg);font-size:var(--fs-s);font-weight:900}
+.progress{position:fixed;top:0;right:0;height:3px;width:40%;background:var(--red);box-shadow:0 0 12px var(--red);z-index:var(--z-progress)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
